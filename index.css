@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* Dayflow HRMS - Space Theme Design System */
+
+@layer base {
+  :root {
+    --background: 230 25% 95%;
+    --foreground: 230 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 15%;
+
+    --primary: 260 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 230 25% 25%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 180 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 260 80% 55%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 250 30% 12%;
+    --sidebar-foreground: 220 15% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 250 30% 12%;
+    --sidebar-accent: 260 40% 25%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 260 30% 20%;
+    --sidebar-ring: 180 80% 50%;
+    --sidebar-muted: 220 10% 70%;
+
+    /* Space Theme Extras */
+    --space-nebula: 280 70% 60%;
+    --space-star: 45 100% 70%;
+    --space-glow: 180 100% 60%;
+  }
+
+  .dark {
+    --background: 240 20% 4%;
+    --foreground: 220 20% 95%;
+
+    --card: 240 20% 8%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 240 20% 8%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 260 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 220 15% 90%;
+
+    --muted: 240 15% 12%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 180 80% 55%;
+    --accent-foreground: 240 20% 4%;
+
+    --success: 142 70% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 18%;
+    --input: 240 15% 18%;
+    --ring: 260 80% 60%;
+
+    --sidebar-background: 240 25% 5%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 260 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 220 15% 95%;
+    --sidebar-border: 240 20% 12%;
+    --sidebar-ring: 180 80% 55%;
+    --sidebar-muted: 220 10% 50%;
+
+    /* Space Theme Extras */
+    --space-nebula: 280 70% 50%;
+    --space-star: 45 100% 80%;
+    --space-glow: 180 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Space Background */
+  .space-bg {
+    background: 
+      radial-gradient(ellipse at 20% 30%, hsl(280 70% 20% / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, hsl(260 80% 15% / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(240 20% 4%) 0%, hsl(240 25% 2%) 100%);
+  }
+
+  /* Star field effect */
+  .stars {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--space-star)), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--space-star) / 0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--space-star) / 0.6), transparent),
+      radial-gradient(2px 2px at 160px 120px, hsl(var(--space-star)), transparent),
+      radial-gradient(1px 1px at 230px 80px, hsl(var(--space-star) / 0.7), transparent),
+      radial-gradient(2px 2px at 300px 150px, hsl(var(--space-star) / 0.9), transparent),
+      radial-gradient(1px 1px at 380px 60px, hsl(var(--space-star) / 0.5), transparent),
+      radial-gradient(2px 2px at 450px 200px, hsl(var(--space-star)), transparent);
+    background-size: 500px 250px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+
+  /* Glowing effects */
+  .glow-primary {
+    box-shadow: 
+      0 0 20px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--primary) / 0.3),
+      0 0 60px hsl(var(--primary) / 0.1);
+  }
+
+  .glow-accent {
+    box-shadow: 
+      0 0 20px hsl(var(--accent) / 0.5),
+      0 0 40px hsl(var(--accent) / 0.3),
+      0 0 60px hsl(var(--accent) / 0.1);
+  }
+
+  .glow-success {
+    box-shadow: 
+      0 0 20px hsl(var(--success) / 0.5),
+      0 0 40px hsl(var(--success) / 0.3),
+      0 0 60px hsl(var(--success) / 0.1);
+  }
+
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow: 
+        0 0 20px hsl(var(--accent) / 0.5),
+        0 0 40px hsl(var(--accent) / 0.3);
+    }
+    50% {
+      box-shadow: 
+        0 0 30px hsl(var(--accent) / 0.7),
+        0 0 60px hsl(var(--accent) / 0.5),
+        0 0 80px hsl(var(--accent) / 0.2);
+    }
+  }
+
+  /* Glass morphism for space theme */
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/30;
+    box-shadow: 
+      0 8px 32px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(0 0% 100% / 0.05);
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: 
+      0 12px 40px hsl(var(--primary) / 0.2),
+      inset 0 1px 0 hsl(0 0% 100% / 0.1);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  /* Nebula gradient backgrounds */
+  .gradient-nebula {
+    background: linear-gradient(
+      135deg,
+      hsl(260 80% 20%) 0%,
+      hsl(280 70% 25%) 50%,
+      hsl(240 60% 15%) 100%
+    );
+  }
+
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--space-nebula)) 100%
+    );
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(240 25% 8%) 0%,
+      hsl(260 30% 15%) 50%,
+      hsl(280 25% 10%) 100%
+    );
+  }
+
+  /* Animated border */
+  .animated-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .animated-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(
+      45deg,
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      hsl(var(--space-nebula)),
+      hsl(var(--primary))
+    );
+    background-size: 300% 300%;
+    animation: borderRotate 4s linear infinite;
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+  @keyframes borderRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Shadows */
+  .shadow-space {
+    box-shadow: 
+      0 4px 20px hsl(var(--primary) / 0.15),
+      0 2px 8px hsl(240 25% 0% / 0.4);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.25);
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
